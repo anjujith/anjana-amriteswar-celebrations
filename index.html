@@ -23,7 +23,7 @@
 .kicker{font:600 12px/1.4 Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#9c4d58}
 h1{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(44px,9vw,88px);line-height:.98;margin:16px 0 12px;font-weight:500}
 .amp{color:#c75b72;font-style:italic} .sub{font:700 clamp(23px,6vw,36px)/1.5 Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:22px 0 0;padding:0 12px;color:#8b3d4b;text-shadow:0 2px 12px #fff8}.hero-tagline{font:italic 20px/1.6 'Cormorant Garamond',Georgia,serif;color:#9c4d58;margin:20px auto 0;max-width:320px;letter-spacing:.03em}
-.hero-photo{display:block;width:min(70vw,390px);aspect-ratio:4/5;object-fit:cover;object-position:center 28%;border:7px solid rgba(255,239,202,.88);border-radius:46% 46% 24px 24px;box-shadow:0 22px 70px #160b28a8;margin:110px auto 8px;opacity:0;visibility:hidden;transform:translateY(38px) scale(.97);transition:opacity 2.2s ease,transform 2.2s ease,visibility 2.2s ease}.hero-photo.photo-revealed{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+.hero-photo{display:block;width:min(70vw,390px);aspect-ratio:4/5;object-fit:cover;object-position:center 28%;border:7px solid rgba(255,239,202,.88);border-radius:46% 46% 24px 24px;box-shadow:0 22px 70px #160b28a8;margin:110px auto 8px;opacity:0;visibility:hidden;transform:translateY(38px) scale(.97);transition:opacity .35s ease,transform .35s ease,visibility .35s ease}.hero-photo.photo-revealed{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
 .date-section{display:flex;justify-content:center;padding:30px 18px 8px;background:var(--cream)}.date-pill{display:inline-block;border:1px solid #d8a94a;border-radius:999px;padding:13px 26px;font:700 13px Arial,sans-serif;letter-spacing:.16em;color:#6b294e;background:#fffaf0;box-shadow:0 8px 24px #321b3e12}
 .intro{max-width:720px;margin:0 auto;padding:68px 22px 36px;text-align:center}
 .intro h2,.events h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(32px,6vw,52px);font-weight:500;margin:8px 0 14px;color:#8b3d4b}
@@ -129,7 +129,7 @@ body.mystery-locked{overflow:hidden}
 #royal-entry-screen .royal-scene{position:absolute;inset:0;overflow:hidden;background:transparent}
 
 #royal-entry-screen .royal-closed-doors{position:absolute;inset:0;display:flex;perspective:1800px;cursor:pointer}
-#royal-entry-screen .door-half{position:absolute;top:0;width:100%;height:100%;object-fit:cover;object-position:center center;display:block;backface-visibility:hidden;transition:transform 1.05s cubic-bezier(.72,.02,.2,1)}
+#royal-entry-screen .door-half{position:absolute;top:0;width:100%;height:100%;object-fit:cover;object-position:center center;display:block;backface-visibility:hidden;transition:transform .62s cubic-bezier(.72,.02,.2,1)}
 #royal-entry-screen .door-half-left{left:0;clip-path:inset(0 50% 0 0);transform-origin:0% 50%}
 #royal-entry-screen .door-half-right{left:0;clip-path:inset(0 0 0 50%);transform-origin:100% 50%}
 #royal-entry-screen.is-opening .door-half-left{transform:rotateY(105deg) translateX(5%)}
@@ -138,7 +138,7 @@ body.mystery-locked{overflow:hidden}
 #royal-entry-screen.is-opening .touch-hint{opacity:0}
 #royal-entry-screen .gold-butterfly{position:absolute;z-index:8;left:50%;top:55%;width:min(48vw,260px);height:auto;object-fit:contain;opacity:0;pointer-events:none;filter:drop-shadow(0 5px 18px #f2b94acc)}
 
-#royal-entry-screen.is-opening .gold-butterfly{animation:goldButterflyFlight 1.45s cubic-bezier(.2,.65,.25,1) .05s forwards}
+#royal-entry-screen.is-opening .gold-butterfly{animation:goldButterflyFlight 1.05s cubic-bezier(.2,.65,.25,1) 0s forwards}
 
 @keyframes goldButterflyFlight{0%{opacity:0;transform:translate(-50%,-50%) scale(.58) rotate(-8deg)}10%{opacity:1}48%{opacity:1;transform:translate(-10%,-145%) scale(1.08) rotate(7deg)}100%{opacity:0;transform:translate(115%,-300%) scale(.9) rotate(18deg)}}
 body.mystery-locked{overflow:hidden}
@@ -291,7 +291,7 @@ body.mystery-locked{overflow:hidden}
       if (audio) audio.play().catch(() => {});
       screen.classList.add('entry-done');
       document.body.classList.remove('mystery-locked');
-    }, 1050);
+    }, 650);
   };
   doors.addEventListener('click', openDoors);
   doors.addEventListener('touchend', (event) => {
